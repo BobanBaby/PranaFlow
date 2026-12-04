@@ -34,17 +34,18 @@ export const metadata: Metadata = {
     description: COURSE.subtitle,
     images: [
       {
-        url: "/logo.svg",
-        width: 512,
-        height: 512,
-        alt: `${COURSE.brandName} logo`,
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${COURSE.title} — ${COURSE.brandName}`,
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${COURSE.title} | ${COURSE.brandName}`,
     description: COURSE.subtitle,
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,

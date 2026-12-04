@@ -3,6 +3,8 @@ import { COURSE } from "@/lib/course";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 
+export const dynamic = "force-static";
+
 export default function Home() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pranaflow.in";
 
