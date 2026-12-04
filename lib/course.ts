@@ -22,30 +22,60 @@ export const COURSE = {
       title: "Grounding & Nervous System Reset",
       description:
         "Gentle foundational stretches and calming breathwork to release surface tension and settle your mind.",
+      activities: [
+        { time: "00–10 min", title: "Box Breathing & Body Scan" },
+        { time: "10–25 min", title: "Gentle Spine & Cat-Cow Mobility" },
+        { time: "25–38 min", title: "Grounding Seated Forward Folds" },
+        { time: "38–45 min", title: "Guided Savasana Relaxation" },
+      ],
     },
     {
       time: "Day 2 · 45 mins",
       title: "Neck, Shoulder & Upper-Back Release",
       description:
         "Targeted movements for desk stiffness, posture fatigue, and upper-body tightness.",
+      activities: [
+        { time: "00–08 min", title: "Diaphragmatic Breathing" },
+        { time: "08–22 min", title: "Desk-Tension Neck & Shoulder Rolls" },
+        { time: "22–37 min", title: "Chest Openers & Puppy Pose Flow" },
+        { time: "37–45 min", title: "Supported Upper-Back Rest" },
+      ],
     },
     {
       time: "Day 3 · 45 mins",
       title: "Breathwork & Mental Clarity",
       description:
         "Guided pranayama techniques and mindful flow to quiet racing thoughts and restore focus.",
+      activities: [
+        { time: "00–12 min", title: "Alternate Nostril Breathing (Nadi Shodhana)" },
+        { time: "12–28 min", title: "Slow Sun-Salutation Variations" },
+        { time: "28–38 min", title: "Standing Balance & Focus Hold" },
+        { time: "38–45 min", title: "Silent Mindful Stillness" },
+      ],
     },
     {
       time: "Day 4 · 45 mins",
       title: "Hip Opening & Restorative Flow",
       description:
         "Slow, floor-based sequences to release deeply held physical and emotional stress.",
+      activities: [
+        { time: "00–08 min", title: "Slow Exhale Reset" },
+        { time: "08–24 min", title: "Gentle Hip & Hamstring Release" },
+        { time: "24–37 min", title: "Reclined Twists & Pigeon Prep" },
+        { time: "37–45 min", title: "Deep Restorative Savasana" },
+      ],
     },
     {
       time: "Day 5 · 45 mins",
       title: "Full-Body Integration & Deep Relaxation",
       description:
         "A complete 45-minute mind-body reset and guided Savasana you can repeat anytime.",
+      activities: [
+        { time: "00–10 min", title: "Centering Breath & Intention" },
+        { time: "10–28 min", title: "Full-Body Stress-Relief Flow" },
+        { time: "28–38 min", title: "Cooling Twists & Legs-Up-the-Wall" },
+        { time: "38–45 min", title: "Yoga Nidra Body-Scan Wind-Down" },
+      ],
     },
   ],
   benefits: [

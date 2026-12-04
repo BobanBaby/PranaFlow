@@ -149,7 +149,7 @@ export function CoursePlayer() {
             </button>
           </div>
 
-          {/* Session Details & Practice Tips */}
+          {/* Session Details & Timed Split */}
           <div className="rounded-2xl border border-stone-200 bg-white p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-semibold text-stone-900">
@@ -160,6 +160,29 @@ export function CoursePlayer() {
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
               {currentModule.description}
             </p>
+
+            {/* 45-Minute Activity Breakdown */}
+            <div className="mt-5 border-t border-stone-100 pt-4">
+              <h4 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">
+                Session Breakdown ({COURSE.sessionLength})
+              </h4>
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {currentModule.activities.map((act, idx) => (
+                  <div
+                    key={act.title}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-stone-200/80 bg-stone-50 px-3.5 py-2.5 text-xs"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-semibold text-emerald-900">
+                        {idx + 1}
+                      </span>
+                      <span className="font-medium text-stone-800">{act.title}</span>
+                    </div>
+                    <span className="shrink-0 font-medium text-emerald-800">{act.time}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             <div className="mt-5 grid gap-3 border-t border-stone-100 pt-4 text-xs text-stone-600 sm:grid-cols-3">
               <div className="rounded-xl bg-stone-50 p-3">

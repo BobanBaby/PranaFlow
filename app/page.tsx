@@ -176,10 +176,21 @@ export default function Home() {
             </h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {COURSE.modules.map((mod) => (
-                <div key={mod.title} className="rounded-xl border border-stone-200 bg-stone-50 p-6">
+                <div
+                  key={mod.title}
+                  className="flex flex-col rounded-xl border border-stone-200 bg-stone-50 p-6"
+                >
                   <div className="text-xs font-semibold text-emerald-800">{mod.time}</div>
                   <h3 className="mt-2.5 text-base font-semibold text-stone-900">{mod.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-stone-600">{mod.description}</p>
+                  <ul className="mt-4 space-y-1.5 border-t border-stone-200/80 pt-3.5 text-xs text-stone-600">
+                    {mod.activities.map((act) => (
+                      <li key={act.title} className="flex items-start justify-between gap-2">
+                        <span className="text-stone-700">{act.title}</span>
+                        <span className="shrink-0 font-medium text-emerald-800">{act.time}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
