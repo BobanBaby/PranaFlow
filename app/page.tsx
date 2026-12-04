@@ -154,27 +154,39 @@ export default function Home() {
 
         {/* Benefits */}
         <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
-              Designed for busy, stressed minds
-            </h2>
-            <p className="mt-2 text-stone-600">
-              No complicated poses or hour-long workouts. Just a calm, practical session you can
-              follow after work or whenever you need to reset.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {COURSE.benefits.map((benefit) => (
-              <div
-                key={benefit}
-                className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-5"
-              >
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-800">
-                  ✓
-                </span>
-                <p className="text-sm leading-relaxed text-stone-700">{benefit}</p>
+          <div className="grid gap-8 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+                <img
+                  src="/images/benefits-calm.jpg"
+                  alt="Gentle neck and shoulder stretch at home after work"
+                  className="aspect-[4/3] w-full object-cover"
+                />
               </div>
-            ))}
+            </div>
+
+            <div className="md:col-span-7">
+              <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+                Designed for busy, stressed minds
+              </h2>
+              <p className="mt-2 text-stone-600">
+                No complicated poses or hour-long workouts. Just a calm, practical session you can
+                follow after work or whenever you need to reset.
+              </p>
+              <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+                {COURSE.benefits.map((benefit) => (
+                  <div
+                    key={benefit}
+                    className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-4"
+                  >
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-800">
+                      ✓
+                    </span>
+                    <p className="text-sm leading-relaxed text-stone-700">{benefit}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -254,19 +266,27 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl bg-emerald-900 p-8 text-white sm:flex-row">
-              <div>
-                <h3 className="text-xl font-semibold">Ready to unwind?</h3>
-                <p className="mt-1 text-sm text-emerald-100">
-                  Start your {COURSE.duration} {COURSE.title} practice today for ₹{COURSE.priceInr}.
-                </p>
+            <div className="relative mt-12 overflow-hidden rounded-2xl bg-emerald-950 p-8 text-white">
+              <img
+                src="/images/breathwork-focus.jpg"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover opacity-25"
+              />
+              <div className="relative z-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
+                <div>
+                  <h3 className="text-xl font-semibold">Ready to unwind?</h3>
+                  <p className="mt-1 text-sm text-emerald-100">
+                    Start your {COURSE.duration} {COURSE.title} practice today for ₹{COURSE.priceInr}.
+                  </p>
+                </div>
+                <Link
+                  href="/checkout"
+                  className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50"
+                >
+                  Enroll Now · ₹{COURSE.priceInr}
+                </Link>
               </div>
-              <Link
-                href="/checkout"
-                className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50"
-              >
-                Enroll Now · ₹{COURSE.priceInr}
-              </Link>
             </div>
           </div>
         </section>
