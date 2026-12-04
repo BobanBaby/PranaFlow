@@ -8,6 +8,7 @@ const STORAGE_KEY = "pranaflow_completed_days_v1";
 
 export function CoursePlayer() {
   const [activeDay, setActiveDay] = useState<number>(0);
+  const [activeActivity, setActiveActivity] = useState<number | null>(null);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -27,7 +28,13 @@ export function CoursePlayer() {
 
   function selectDay(index: number) {
     setActiveDay(index);
+    setActiveActivity(null);
     setIsPlaying(false);
+  }
+
+  function selectActivity(activityIndex: number | null) {
+    setActiveActivity(activityIndex);
+    setIsPlaying(true);
   }
 
   function toggleComplete(index: number) {
@@ -45,6 +52,8 @@ export function CoursePlayer() {
   }
 
   const currentModule = COURSE.modules[activeDay];
+  const currentActivity =
+    activeActivity !== null ? currentModule.activities[activeActivity] : null;
   const isCurrentCompleted = completedDays.includes(activeDay);
   const progressPercent = Math.round((completedDays.length / COURSE.modules.length) * 100);
 
@@ -84,7 +93,9 @@ export function CoursePlayer() {
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-950 shadow-sm">
             <div className="relative flex aspect-video flex-col items-center justify-center bg-gradient-to-br from-emerald-950 via-stone-900 to-stone-950 px-5 pt-4 pb-12 text-center text-white sm:px-6">
               <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-emerald-200 backdrop-blur sm:text-xs">
-                {currentModule.time}
+                {currentActivity
+                  ? `Day ${activeDay + 1} · ${currentActivity.time}`
+                  : currentModule.time}
               </span>
 
               <button
@@ -97,20 +108,24 @@ export function CoursePlayer() {
               </button>
 
               <h2 className="mt-2.5 text-sm font-semibold sm:mt-4 sm:text-xl">
-                {currentModule.title}
+                {currentActivity ? currentActivity.title : currentModule.title}
               </h2>
               <p className="mt-1.5 hidden max-w-md text-xs leading-relaxed text-stone-300 sm:block">
                 {isPlaying
-                  ? "Session playing — breathe steadily and move at your own pace."
+                  ? currentActivity
+                    ? `Playing section ${activeActivity! + 1} of ${currentModule.activities.length} — breathe steadily and move at your own pace.`
+                    : "Playing full 45-minute session — breathe steadily and move at your own pace."
                   : currentModule.description}
               </p>
 
               {/* Subtle bottom player bar */}
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/10 bg-black/40 px-4 py-2 text-[11px] text-stone-300 sm:py-2.5 sm:text-xs">
                 <span>
-                  Day {activeDay + 1} of {COURSE.modules.length}
+                  {currentActivity
+                    ? `Day ${activeDay + 1} · Section ${activeActivity! + 1} of ${currentModule.activities.length}`
+                    : `Day ${activeDay + 1} of ${COURSE.modules.length} · Full Session`}
                 </span>
-                <span>45:00 · HD</span>
+                <span>{currentActivity ? currentActivity.time : "45:00"} · HD</span>
               </div>
             </div>
           </div>
@@ -149,7 +164,7 @@ export function CoursePlayer() {
             </button>
           </div>
 
-          {/* Session Details & Timed Split */}
+          {/* Session Details & Selectable Timed Sections */}
           <div className="rounded-2xl border border-stone-200 bg-white p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-semibold text-stone-900">
@@ -161,26 +176,53 @@ export function CoursePlayer() {
               {currentModule.description}
             </p>
 
-            {/* 45-Minute Activity Breakdown */}
+            {/* Selectable 45-Minute Activity Sections */}
             <div className="mt-5 border-t border-stone-100 pt-4">
-              <h4 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">
-                Session Breakdown ({COURSE.sessionLength})
-              </h4>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                {currentModule.activities.map((act, idx) => (
-                  <div
-                    key={act.title}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-stone-200/80 bg-stone-50 px-3.5 py-2.5 text-xs"
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">
+                  Select a Section to Play ({COURSE.sessionLength})
+                </h4>
+                {activeActivity !== null && (
+                  <button
+                    type="button"
+                    onClick={() => selectActivity(null)}
+                    className="text-xs font-medium text-emerald-800 hover:underline"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-semibold text-emerald-900">
-                        {idx + 1}
-                      </span>
-                      <span className="font-medium text-stone-800">{act.title}</span>
-                    </div>
-                    <span className="shrink-0 font-medium text-emerald-800">{act.time}</span>
-                  </div>
-                ))}
+                    Play Full Day (45 mins)
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {currentModule.activities.map((act, idx) => {
+                  const isSectionActive = activeActivity === idx;
+                  return (
+                    <button
+                      key={act.title}
+                      type="button"
+                      onClick={() => selectActivity(idx)}
+                      className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left text-xs transition ${
+                        isSectionActive
+                          ? "border-emerald-700 bg-emerald-50/80 ring-1 ring-emerald-700/20"
+                          : "border-stone-200 bg-stone-50 hover:border-stone-300 hover:bg-white"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                            isSectionActive
+                              ? "bg-emerald-800 text-white"
+                              : "bg-emerald-100 text-emerald-900"
+                          }`}
+                        >
+                          {isSectionActive ? "▶" : idx + 1}
+                        </span>
+                        <span className="font-medium text-stone-900">{act.title}</span>
+                      </div>
+                      <span className="shrink-0 font-medium text-emerald-800">{act.time}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
