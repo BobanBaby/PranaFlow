@@ -91,8 +91,18 @@ export function CoursePlayer() {
         {/* Video Player & Session Controls */}
         <div className="space-y-5 lg:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-950 shadow-sm">
-            <div className="relative flex aspect-video flex-col items-center justify-center bg-gradient-to-br from-emerald-950 via-stone-900 to-stone-950 px-5 pt-4 pb-12 text-center text-white sm:px-6">
-              <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-emerald-200 backdrop-blur sm:text-xs">
+            <div className="relative flex aspect-video flex-col items-center justify-center overflow-hidden bg-stone-950 px-5 pt-4 pb-12 text-center text-white sm:px-6">
+              <img
+                src="/images/hero-yoga.jpg"
+                alt=""
+                aria-hidden="true"
+                className={`absolute inset-0 h-full w-full object-cover transition duration-500 ${
+                  isPlaying ? "scale-105 opacity-25" : "opacity-40"
+                }`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-emerald-950/50 to-stone-950/60" />
+
+              <span className="relative z-10 rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium text-emerald-200 backdrop-blur sm:text-xs">
                 {currentActivity
                   ? `Day ${activeDay + 1} · ${currentActivity.time}`
                   : currentModule.time}
@@ -102,15 +112,15 @@ export function CoursePlayer() {
                 type="button"
                 onClick={() => setIsPlaying((prev) => !prev)}
                 aria-label={isPlaying ? "Pause session" : "Play session"}
-                className="mt-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-lg text-white shadow-lg transition hover:scale-105 hover:bg-emerald-600 sm:mt-5 sm:h-16 sm:w-16 sm:text-2xl"
+                className="relative z-10 mt-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-lg text-white shadow-lg transition hover:scale-105 hover:bg-emerald-600 sm:mt-5 sm:h-16 sm:w-16 sm:text-2xl"
               >
                 {isPlaying ? "❚❚" : "▶"}
               </button>
 
-              <h2 className="mt-2.5 text-sm font-semibold sm:mt-4 sm:text-xl">
+              <h2 className="relative z-10 mt-2.5 text-sm font-semibold sm:mt-4 sm:text-xl">
                 {currentActivity ? currentActivity.title : currentModule.title}
               </h2>
-              <p className="mt-1.5 hidden max-w-md text-xs leading-relaxed text-stone-300 sm:block">
+              <p className="relative z-10 mt-1.5 hidden max-w-md text-xs leading-relaxed text-stone-200 sm:block">
                 {isPlaying
                   ? currentActivity
                     ? `Playing section ${activeActivity! + 1} of ${currentModule.activities.length} — breathe steadily and move at your own pace.`
@@ -119,7 +129,7 @@ export function CoursePlayer() {
               </p>
 
               {/* Subtle bottom player bar */}
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/10 bg-black/40 px-4 py-2 text-[11px] text-stone-300 sm:py-2.5 sm:text-xs">
+              <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between border-t border-white/10 bg-black/50 px-4 py-2 text-[11px] text-stone-200 sm:py-2.5 sm:text-xs">
                 <span>
                   {currentActivity
                     ? `Day ${activeDay + 1} · Section ${activeActivity! + 1} of ${currentModule.activities.length}`

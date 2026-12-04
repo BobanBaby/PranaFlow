@@ -97,15 +97,23 @@ export default function Home() {
 
             {/* Course Summary Card */}
             <div className="md:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-                <div className="bg-emerald-900 px-6 py-8 text-white">
-                  <p className="text-xs font-medium tracking-wider text-emerald-200 uppercase">
-                    5-Day Guided Program
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">{COURSE.title}</p>
-                  <p className="mt-1 text-sm text-emerald-100/90">
-                    5 Sessions · 45 Mins/Day · Stress Relief
-                  </p>
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-950">
+                  <img
+                    src="/images/hero-yoga.jpg"
+                    alt="Guided yoga for stress relief practice in a sunlit room"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/35 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <p className="text-[11px] font-semibold tracking-wider text-emerald-200 uppercase">
+                      5-Day Guided Program
+                    </p>
+                    <p className="mt-1 text-xl font-semibold">{COURSE.title}</p>
+                    <p className="mt-0.5 text-xs text-emerald-100/90">
+                      5 Sessions · 45 Mins/Day · Stress Relief
+                    </p>
+                  </div>
                 </div>
                 <div className="space-y-4 p-6">
                   <div className="flex items-baseline justify-between border-b border-stone-100 pb-4">
@@ -201,19 +209,26 @@ export default function Home() {
 
         {/* Instructor */}
         <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
-            <p className="text-xs font-semibold tracking-wider text-emerald-800 uppercase">
-              Your Instructor
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold text-stone-900">
-              {COURSE.instructor.name}
-            </h2>
-            <p className="mt-1 text-sm font-medium text-stone-500">
-              {COURSE.instructor.credentials}
-            </p>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-stone-600">
-              {COURSE.instructor.bio}
-            </p>
+          <div className="flex flex-col gap-6 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:p-8">
+            <img
+              src="/images/instructor.jpg"
+              alt={`${COURSE.instructor.name} — Yoga Instructor`}
+              className="h-28 w-28 shrink-0 rounded-2xl object-cover shadow-sm sm:h-36 sm:w-36"
+            />
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-emerald-800 uppercase">
+                Your Instructor
+              </p>
+              <h2 className="mt-1.5 text-2xl font-semibold text-stone-900">
+                {COURSE.instructor.name}
+              </h2>
+              <p className="mt-1 text-sm font-medium text-stone-500">
+                {COURSE.instructor.credentials}
+              </p>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600">
+                {COURSE.instructor.bio}
+              </p>
+            </div>
           </div>
         </section>
 
