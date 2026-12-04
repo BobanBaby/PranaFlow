@@ -1,0 +1,28 @@
+# PranaFlow — Yoga for Stress Relief
+
+> A beginner-friendly, 5-day guided online yoga, breathwork, and relaxation program (45 minutes per day) designed to help English-speaking professionals and beginners release everyday stress.
+
+## Course Overview
+- **Course Title**: Yoga for Stress Relief
+- **Format**: 5 pre-recorded HD guided sessions (45 minutes per day)
+- **Difficulty**: Beginner-friendly (no prior yoga experience required)
+- **Language**: English
+- **Price**: ₹399 INR (one-time payment)
+- **Access Validity**: 90 days unlimited playback from purchase date
+- **Payment Methods**: UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Netbanking
+
+## 5-Day Curriculum
+1. **Day 1 (45 mins) — Grounding & Nervous System Reset**: Gentle foundational stretches and calming breathwork to release surface tension and settle your mind.
+2. **Day 2 (45 mins) — Neck, Shoulder & Upper-Back Release**: Targeted movements for desk stiffness, posture fatigue, and upper-body tightness.
+3. **Day 3 (45 mins) — Breathwork & Mental Clarity**: Guided pranayama techniques and mindful flow to quiet racing thoughts and restore focus.
+4. **Day 4 (45 mins) — Hip Opening & Restorative Flow**: Slow, floor-based sequences to release deeply held physical and emotional stress.
+5. **Day 5 (45 mins) — Full-Body Integration & Deep Relaxation**: A complete 45-minute mind-body reset and guided Savasana you can repeat anytime.
+
+## Instructor
+- **Name**: Ananya Sharma
+- **Credentials**: Certified Hatha & Restorative Yoga Teacher · 8+ years teaching
+
+## Key Pages
+- **Course Landing Page**: `/`
+- **Enrollment & Checkout**: `/checkout`
+- **Returning Student Login**: `/login`

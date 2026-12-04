@@ -1,0 +1,270 @@
+import Link from "next/link";
+import { COURSE } from "@/lib/course";
+import { SiteHeader } from "./components/SiteHeader";
+import { SiteFooter } from "./components/SiteFooter";
+
+export default function Home() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pranaflow.in";
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Course",
+        name: COURSE.title,
+        description: COURSE.subtitle,
+        inLanguage: "en",
+        educationalLevel: COURSE.level,
+        timeRequired: "PT225M",
+        provider: {
+          "@type": "Organization",
+          name: COURSE.brandName,
+          url: siteUrl,
+          logo: `${siteUrl}/logo.svg`,
+        },
+        instructor: {
+          "@type": "Person",
+          name: COURSE.instructor.name,
+          description: COURSE.instructor.credentials,
+        },
+        offers: {
+          "@type": "Offer",
+          price: COURSE.priceInr,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: `${siteUrl}/checkout`,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: COURSE.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-stone-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <SiteHeader />
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="border-b border-stone-200/70 bg-gradient-to-b from-emerald-50/70 via-stone-50 to-stone-50">
+          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:items-center md:py-20">
+            <div className="md:col-span-7">
+              <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-900">
+                Guided Online Session · {COURSE.level}
+              </span>
+              <h1 className="mt-4 text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+                {COURSE.title}
+              </h1>
+              <p className="mt-4 text-lg leading-relaxed text-stone-600">{COURSE.subtitle}</p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/checkout"
+                  className="inline-flex items-center justify-center rounded-full bg-emerald-800 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-900"
+                >
+                  Buy Now · ₹{COURSE.priceInr}
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white px-6 py-3.5 text-sm font-medium text-stone-700 transition hover:bg-stone-100"
+                >
+                  Already enrolled? Watch
+                </Link>
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-stone-600">
+                <span>✓ {COURSE.totalDays} days · {COURSE.sessionLength}</span>
+                <span>✓ {COURSE.accessDays}-day unlimited access</span>
+                <span>✓ Guided in {COURSE.language}</span>
+                <span>✓ UPI, Cards &amp; Netbanking</span>
+              </div>
+            </div>
+
+            {/* Course Summary Card */}
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+                <div className="bg-emerald-900 px-6 py-8 text-white">
+                  <p className="text-xs font-medium tracking-wider text-emerald-200 uppercase">
+                    5-Day Guided Program
+                  </p>
+                  <p className="mt-2 text-2xl font-semibold">{COURSE.title}</p>
+                  <p className="mt-1 text-sm text-emerald-100/90">
+                    5 Sessions · 45 Mins/Day · Stress Relief
+                  </p>
+                </div>
+                <div className="space-y-4 p-6">
+                  <div className="flex items-baseline justify-between border-b border-stone-100 pb-4">
+                    <span className="text-sm text-stone-600">One-time payment</span>
+                    <span className="text-3xl font-semibold text-stone-900">
+                      ₹{COURSE.priceInr}
+                    </span>
+                  </div>
+                  <dl className="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <dt className="text-xs text-stone-500">Duration</dt>
+                      <dd className="font-medium text-stone-900">{COURSE.duration}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-stone-500">Access Validity</dt>
+                      <dd className="font-medium text-stone-900">{COURSE.accessDays} Days</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-stone-500">Difficulty</dt>
+                      <dd className="font-medium text-stone-900">{COURSE.level}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-stone-500">Language</dt>
+                      <dd className="font-medium text-stone-900">{COURSE.language}</dd>
+                    </div>
+                  </dl>
+                  <Link
+                    href="/checkout"
+                    className="block w-full rounded-xl bg-emerald-800 py-3 text-center text-sm font-semibold text-white transition hover:bg-emerald-900"
+                  >
+                    Get Instant Access
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Benefits */}
+        <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+              Designed for busy, stressed minds
+            </h2>
+            <p className="mt-2 text-stone-600">
+              No complicated poses or hour-long workouts. Just a calm, practical session you can
+              follow after work or whenever you need to reset.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {COURSE.benefits.map((benefit) => (
+              <div
+                key={benefit}
+                className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-5"
+              >
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-800">
+                  ✓
+                </span>
+                <p className="text-sm leading-relaxed text-stone-700">{benefit}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Curriculum / Session Breakdown */}
+        <section id="curriculum" className="border-y border-stone-200/80 bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+            <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+              5-Day Program Breakdown ({COURSE.sessionLength})
+            </h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {COURSE.modules.map((mod) => (
+                <div key={mod.title} className="rounded-xl border border-stone-200 bg-stone-50 p-6">
+                  <div className="text-xs font-semibold text-emerald-800">{mod.time}</div>
+                  <h3 className="mt-2.5 text-base font-semibold text-stone-900">{mod.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600">{mod.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Instructor */}
+        <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+          <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+            <p className="text-xs font-semibold tracking-wider text-emerald-800 uppercase">
+              Your Instructor
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold text-stone-900">
+              {COURSE.instructor.name}
+            </h2>
+            <p className="mt-1 text-sm font-medium text-stone-500">
+              {COURSE.instructor.credentials}
+            </p>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-stone-600">
+              {COURSE.instructor.bio}
+            </p>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="border-t border-stone-200/80 bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+            <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+              Frequently Asked Questions
+            </h2>
+            <div className="mt-8 space-y-3">
+              {COURSE.faqs.map((item, idx) => (
+                <details
+                  key={item.q}
+                  open={idx === 0}
+                  className="group rounded-xl border border-stone-200 bg-stone-50 p-5"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-stone-900">
+                    <span>{item.q}</span>
+                    <span className="text-stone-400 transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-stone-600">{item.a}</p>
+                </details>
+              ))}
+            </div>
+
+            <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl bg-emerald-900 p-8 text-white sm:flex-row">
+              <div>
+                <h3 className="text-xl font-semibold">Ready to unwind?</h3>
+                <p className="mt-1 text-sm text-emerald-100">
+                  Start your {COURSE.duration} {COURSE.title} practice today for ₹{COURSE.priceInr}.
+                </p>
+              </div>
+              <Link
+                href="/checkout"
+                className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50"
+              >
+                Enroll Now · ₹{COURSE.priceInr}
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div className="pb-16 sm:pb-0">
+        <SiteFooter />
+      </div>
+
+      {/* Sticky Mobile Enroll Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 px-4 py-3 backdrop-blur sm:hidden">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold text-stone-900">{COURSE.title}</p>
+            <p className="text-[11px] text-stone-500">
+              {COURSE.duration} · {COURSE.accessDays}-day access
+            </p>
+          </div>
+          <Link
+            href="/checkout"
+            className="shrink-0 rounded-full bg-emerald-800 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-900"
+          >
+            Enroll · ₹{COURSE.priceInr}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
