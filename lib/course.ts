@@ -20,6 +20,7 @@ export const COURSE = {
     {
       time: "Day 1 · 45 mins",
       title: "Grounding & Nervous System Reset",
+      image: "/images/hero-yoga.jpg",
       description:
         "Gentle foundational stretches and calming breathwork to release surface tension and settle your mind.",
       activities: [
@@ -32,6 +33,7 @@ export const COURSE = {
     {
       time: "Day 2 · 45 mins",
       title: "Neck, Shoulder & Upper-Back Release",
+      image: "/images/day2-neck.jpg",
       description:
         "Targeted movements for desk stiffness, posture fatigue, and upper-body tightness.",
       activities: [
@@ -44,6 +46,7 @@ export const COURSE = {
     {
       time: "Day 3 · 45 mins",
       title: "Breathwork & Mental Clarity",
+      image: "/images/breathwork-focus.jpg",
       description:
         "Guided pranayama techniques and mindful flow to quiet racing thoughts and restore focus.",
       activities: [
@@ -56,6 +59,7 @@ export const COURSE = {
     {
       time: "Day 4 · 45 mins",
       title: "Hip Opening & Restorative Flow",
+      image: "/images/day4-hips.jpg",
       description:
         "Slow, floor-based sequences to release deeply held physical and emotional stress.",
       activities: [
@@ -68,6 +72,7 @@ export const COURSE = {
     {
       time: "Day 5 · 45 mins",
       title: "Full-Body Integration & Deep Relaxation",
+      image: "/images/benefits-calm.jpg",
       description:
         "A complete 45-minute mind-body reset and guided Savasana you can repeat anytime.",
       activities: [

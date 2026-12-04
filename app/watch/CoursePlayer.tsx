@@ -93,7 +93,7 @@ export function CoursePlayer() {
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-950 shadow-sm">
             <div className="relative flex aspect-video flex-col items-center justify-center overflow-hidden bg-stone-950 px-5 pt-4 pb-12 text-center text-white sm:px-6">
               <img
-                src="/images/hero-yoga.jpg"
+                src={currentModule.image}
                 alt=""
                 aria-hidden="true"
                 className={`absolute inset-0 h-full w-full object-cover transition duration-500 ${

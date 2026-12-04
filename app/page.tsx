@@ -200,21 +200,62 @@ export default function Home() {
               {COURSE.modules.map((mod) => (
                 <div
                   key={mod.title}
-                  className="flex flex-col rounded-xl border border-stone-200 bg-stone-50 p-6"
+                  className="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-stone-50"
                 >
-                  <div className="text-xs font-semibold text-emerald-800">{mod.time}</div>
-                  <h3 className="mt-2.5 text-base font-semibold text-stone-900">{mod.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600">{mod.description}</p>
-                  <ul className="mt-4 space-y-1.5 border-t border-stone-200/80 pt-3.5 text-xs text-stone-600">
-                    {mod.activities.map((act) => (
-                      <li key={act.title} className="flex items-start justify-between gap-2">
-                        <span className="text-stone-700">{act.title}</span>
-                        <span className="shrink-0 font-medium text-emerald-800">{act.time}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-stone-200">
+                    <img
+                      src={mod.image}
+                      alt={mod.title}
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute top-3 left-3 rounded-full bg-emerald-950/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur">
+                      {mod.time}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-base font-semibold text-stone-900">{mod.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
+                      {mod.description}
+                    </p>
+                    <ul className="mt-4 space-y-1.5 border-t border-stone-200/80 pt-3.5 text-xs text-stone-600">
+                      {mod.activities.map((act) => (
+                        <li key={act.title} className="flex items-start justify-between gap-2">
+                          <span className="text-stone-700">{act.title}</span>
+                          <span className="shrink-0 font-medium text-emerald-800">{act.time}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               ))}
+
+              {/* 6th Grid Card: Program Summary & CTA */}
+              <div className="flex flex-col justify-between rounded-xl border border-emerald-800 bg-emerald-900 p-6 text-white">
+                <div>
+                  <span className="inline-block rounded-full bg-emerald-800 px-3 py-1 text-[11px] font-semibold text-emerald-100">
+                    Complete 5-Day Reset
+                  </span>
+                  <h3 className="mt-4 text-xl font-semibold">
+                    Practice at your own pace for {COURSE.accessDays} days
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-emerald-100/90">
+                    Revisit any day or any 45-minute section whenever you need calm, focus, or
+                    relief from desk tension.
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-emerald-800 pt-5">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-xs text-emerald-200">One-time payment</span>
+                    <span className="text-2xl font-semibold">₹{COURSE.priceInr}</span>
+                  </div>
+                  <Link
+                    href="/checkout"
+                    className="mt-4 block w-full rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50"
+                  >
+                    Enroll Now →
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
